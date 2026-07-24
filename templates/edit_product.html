@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}상품 수정{% endblock %}
+{% block content %}
+<h2>상품 수정</h2>
+<form method="post" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+  <div class="form-row">
+    <label>{{ form.product_name.label.text }}</label>
+    {{ form.product_name() }}
+    {% for e in form.product_name.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-row">
+    <label>{{ form.product_description.label.text }}</label>
+    {{ form.product_description(rows=5) }}
+    {% for e in form.product_description.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-row">
+    <label>{{ form.price.label.text }}</label>
+    {{ form.price() }}
+    {% for e in form.price.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-row">
+    <label>{{ form.status.label.text }}</label>
+    {{ form.status() }}
+  </div>
+  <div class="form-row">
+    <label>{{ form.image.label.text }} (추가)</label>
+    {{ form.image() }}
+    {% for e in form.image.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <button type="submit">저장</button>
+</form>
+{% endblock %}

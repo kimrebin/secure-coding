@@ -1,6 +1,40 @@
 {% extends "base.html" %}
-{% block title %}환영합니다{% endblock %}
+{% block title %}My Market{% endblock %}
 {% block content %}
-<h1>My Market에 오신 것을 환영합니다</h1>
-<p><a href="{{ url_for('login') }}">로그인</a> 또는 <a href="{{ url_for('register') }}">회원가입</a> 해주세요.</p>
+<h1>My Market</h1>
+<p>중고 상품을 등록하고, 다른 판매자와 채팅하며 안전하게 거래하세요.</p>
+{% if not current_user %}
+<p><a href="{{ url_for('login') }}">로그인</a> 또는 <a href="{{ url_for('register') }}">회원가입</a></p>
+{% endif %}
+
+<h2>최신 상품</h2>
+<ul>
+  {% for product in products %}
+    <li class="product-card">
+      {% if product.images %}
+        <img src="{{ url_for('serve_upload', filename=product.images[0].stored_path) }}" alt="">
+      {% else %}
+        <div class="product-thumb-empty"></div>
+      {% endif %}
+      <div>
+        <a href="{{ url_for('view_product', product_id=product.product_id) }}">{{ product.product_name }}</a>
+        <div class="muted">{{ '{:,}'.format(product.price) }}원 · {{ product.status }}</div>
+      </div>
+    </li>
+  {% else %}
+    <li>등록된 상품이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% if pagination and pagination.pages > 1 %}
+<div class="pager">
+  {% if pagination.has_prev %}
+    <a href="{{ url_for('index', page=pagination.prev_num) }}">이전</a>
+  {% endif %}
+  <span>{{ pagination.page }} / {{ pagination.pages }}</span>
+  {% if pagination.has_next %}
+    <a href="{{ url_for('index', page=pagination.next_num) }}">다음</a>
+  {% endif %}
+</div>
+{% endif %}
+<p><a href="{{ url_for('products') }}">전체 상품 보기</a></p>
 {% endblock %}

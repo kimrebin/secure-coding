@@ -1,12 +1,30 @@
 {% extends "base.html" %}
-{% block title %}새 상품 등록{% endblock %}
+{% block title %}상품 등록{% endblock %}
 {% block content %}
 <h2>상품 등록</h2>
-<form method="post">
-  제목: <input type="text" name="title" required><br>
-  설명: <br>
-  <textarea name="description" rows="4" cols="50" required></textarea><br>
-  가격: <input type="text" name="price" required><br>
+<form method="post" enctype="multipart/form-data">
+  {{ form.hidden_tag() }}
+  <div class="form-row">
+    <label>{{ form.product_name.label.text }}</label>
+    {{ form.product_name() }}
+    {% for e in form.product_name.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-row">
+    <label>{{ form.product_description.label.text }}</label>
+    {{ form.product_description(rows=5) }}
+    {% for e in form.product_description.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-row">
+    <label>{{ form.price.label.text }}</label>
+    {{ form.price() }}
+    {% for e in form.price.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-row">
+    <label>{{ form.image.label.text }}</label>
+    {{ form.image() }}
+    {% for e in form.image.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+    <p class="muted">jpg/png/webp, 최대 5MB</p>
+  </div>
   <button type="submit">등록하기</button>
 </form>
 {% endblock %}

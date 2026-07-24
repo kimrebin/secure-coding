@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}{{ profile_user.account_name }}{% endblock %}
+{% block content %}
+<h2>{{ profile_user.account_name }}</h2>
+<p>{{ profile_user.introduction or '소개글이 없습니다.' }}</p>
+{% if current_user and current_user.is_active_account() and current_user.user_id != profile_user.user_id %}
+<p>
+  <a href="{{ url_for('chat_dm', user_id=profile_user.user_id) }}">1:1 채팅</a>
+  ·
+  <a href="{{ url_for('report', target_type='USER', target_id=profile_user.user_id) }}">사용자 신고</a>
+</p>
+{% endif %}
+
+<h3>판매 중 상품</h3>
+<ul>
+  {% for product in products %}
+    <li>
+      <a href="{{ url_for('view_product', product_id=product.product_id) }}">{{ product.product_name }}</a>
+      — {{ '{:,}'.format(product.price) }}원
+    </li>
+  {% else %}
+    <li>판매 중 상품이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

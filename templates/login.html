@@ -3,8 +3,17 @@
 {% block content %}
 <h2>로그인</h2>
 <form method="post">
-  사용자명: <input type="text" name="username" required><br>
-  비밀번호: <input type="password" name="password" required><br>
+  {{ form.hidden_tag() }}
+  <div class="form-row">
+    <label>{{ form.login_id.label.text }}</label>
+    {{ form.login_id() }}
+    {% for e in form.login_id.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-row">
+    <label>{{ form.password.label.text }}</label>
+    {{ form.password() }}
+    {% for e in form.password.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
   <button type="submit">로그인</button>
 </form>
 {% endblock %}

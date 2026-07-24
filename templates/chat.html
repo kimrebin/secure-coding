@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block head_extra %}
+<script defer src="{{ url_for('static', filename='chat.js') }}"></script>
+{% endblock %}
+{% block content %}
+<h2>{{ title }}</h2>
+{% if peer %}
+<p class="muted">상대: {{ peer.account_name }}</p>
+{% else %}
+<p class="muted">모든 로그인 사용자가 참여하는 전체 채팅입니다.</p>
+{% endif %}
+
+<div id="chat" data-room-id="{{ room.room_id }}">
+  <ul id="messages">
+    {% for m in messages %}
+      <li>
+        <strong>{{ m.sender.account_name if m.sender else 'unknown' }}</strong>:
+        {{ m.content }}
+        <span class="muted">{{ m.created_at }}</span>
+      </li>
+    {% endfor %}
+  </ul>
+  <input id="chat_input" type="text" maxlength="500" placeholder="메시지를 입력하세요" autocomplete="off">
+  <button type="button" id="chat_send">전송</button>
+</div>
+<p id="chat_error" class="errors hidden"></p>
+{% endblock %}

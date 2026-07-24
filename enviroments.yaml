@@ -5,6 +5,13 @@ dependencies:
   - python=3.9
   - pip
   - pip:
-    - flask 
+    - flask>=3.1.3
     - flask-socketio
     - flask-sqlalchemy
+    - flask-wtf
+    - bcrypt
+    - pillow>=10.0.0
+    - python-dotenv
+    - email-validator
+    - simple-websocket
+    - pytest

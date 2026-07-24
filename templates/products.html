@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}상품 목록{% endblock %}
+{% block content %}
+<h2>상품 목록</h2>
+{% if current_user and current_user.is_active_account() %}
+<p><a href="{{ url_for('new_product') }}">새 상품 등록</a></p>
+{% endif %}
+<ul>
+  {% for product in products %}
+    <li class="product-card">
+      {% if product.images %}
+        <img src="{{ url_for('serve_upload', filename=product.images[0].stored_path) }}" alt="">
+      {% else %}
+        <div class="product-thumb-empty"></div>
+      {% endif %}
+      <div>
+        <a href="{{ url_for('view_product', product_id=product.product_id) }}">{{ product.product_name }}</a>
+        <div class="muted">{{ '{:,}'.format(product.price) }}원 · {{ product.status }}</div>
+      </div>
+    </li>
+  {% else %}
+    <li>등록된 상품이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% if pagination and pagination.pages > 1 %}
+<div class="pager">
+  {% if pagination.has_prev %}
+    <a href="{{ url_for('products', page=pagination.prev_num) }}">이전</a>
+  {% endif %}
+  <span>{{ pagination.page }} / {{ pagination.pages }}</span>
+  {% if pagination.has_next %}
+    <a href="{{ url_for('products', page=pagination.next_num) }}">다음</a>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

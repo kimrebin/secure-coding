@@ -1,8 +1,37 @@
 {% extends "base.html" %}
-{% block title %}상품 상세보기{% endblock %}
+{% block title %}{{ product.product_name }}{% endblock %}
 {% block content %}
-<h2>{{ product.title }}</h2>
-<p>{{ product.description }}</p>
-<p>가격: {{ product.price }}</p>
-<p>판매자: {{ seller.username if seller else '알 수 없음' }}</p>
+<h2>{{ product.product_name }}</h2>
+{% if product.images %}
+  {% for img in product.images %}
+    <p><img src="{{ url_for('serve_upload', filename=img.stored_path) }}" alt="" class="product-image"></p>
+  {% endfor %}
+{% endif %}
+<p>{{ product.product_description }}</p>
+<p>가격: {{ '{:,}'.format(product.price) }}원</p>
+<p>상태: {{ product.status }}</p>
+{% if seller %}
+<p>판매자: <a href="{{ url_for('public_profile', user_id=seller.user_id) }}">{{ seller.account_name }}</a></p>
+{% endif %}
+
+{% if current_user and current_user.is_active_account() %}
+  {% if seller and seller.user_id != current_user.user_id %}
+    <p>
+      <a href="{{ url_for('chat_dm', user_id=seller.user_id) }}">판매자와 1:1 채팅</a>
+      ·
+      <a href="{{ url_for('report', target_type='PRODUCT', target_id=product.product_id) }}">상품 신고</a>
+      ·
+      <a href="{{ url_for('report', target_type='USER', target_id=seller.user_id) }}">판매자 신고</a>
+    </p>
+  {% endif %}
+  {% if is_owner %}
+    <p>
+      <a href="{{ url_for('edit_product', product_id=product.product_id) }}">수정</a>
+    </p>
+    <form method="post" action="{{ url_for('delete_product', product_id=product.product_id) }}" data-confirm="삭제하시겠습니까?">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button type="submit" class="danger">삭제</button>
+    </form>
+  {% endif %}
+{% endif %}
 {% endblock %}

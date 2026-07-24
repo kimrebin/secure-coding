@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}마이페이지{% endblock %}
+{% block content %}
+<h2>마이페이지</h2>
+<p>아이디: {{ user.login_id }}</p>
+<p>닉네임: {{ user.account_name }}</p>
+<p class="muted">상태: {{ user.account_status }} · 역할: {{ user.role }}</p>
+
+<h3>소개글</h3>
+<form method="post">
+  {{ profile_form.hidden_tag() }}
+  <input type="hidden" name="form_action" value="profile">
+  {{ profile_form.introduction(rows=4) }}
+  {% for e in profile_form.introduction.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  <button type="submit">소개글 저장</button>
+</form>
+
+<h3>비밀번호 변경</h3>
+<form method="post">
+  {{ password_form.hidden_tag() }}
+  <input type="hidden" name="form_action" value="password">
+  <div class="form-row">
+    <label>{{ password_form.current_password.label.text }}</label>
+    {{ password_form.current_password() }}
+  </div>
+  <div class="form-row">
+    <label>{{ password_form.new_password.label.text }}</label>
+    {{ password_form.new_password() }}
+    {% for e in password_form.new_password.errors %}<div class="errors">{{ e }}</div>{% endfor %}
+  </div>
+  <div class="form-row">
+    <label>{{ password_form.new_password_confirm.label.text }}</label>
+    {{ password_form.new_password_confirm() }}
+  </div>
+  <button type="submit">비밀번호 변경</button>
+</form>
+
+<h3>내 상품</h3>
+<ul>
+  {% for product in products %}
+    <li>
+      <a href="{{ url_for('view_product', product_id=product.product_id) }}">{{ product.product_name }}</a>
+      ({{ product.status }}, {{ '{:,}'.format(product.price) }}원)
+      · <a href="{{ url_for('edit_product', product_id=product.product_id) }}">수정</a>
+    </li>
+  {% else %}
+    <li>등록한 상품이 없습니다.</li>
+  {% endfor %}
+</ul>
+
+<h3>내 신고 내역</h3>
+<ul>
+  {% for r in reports %}
+    <li class="muted">{{ r.target_type }} / {{ r.target_id[:8] }}… · {{ r.status }} · {{ r.created_at }}</li>
+  {% else %}
+    <li>신고 내역이 없습니다.</li>
+  {% endfor %}
+</ul>
+{% endblock %}

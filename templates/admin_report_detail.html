@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}신고 상세{% endblock %}
+{% block content %}
+<h2>신고 상세</h2>
+<p>유형: {{ report.target_type }}</p>
+<p>대상 ID: {{ report.target_id }}</p>
+<p>상태: {{ report.status }}</p>
+<p>사유: {{ report.reason }}</p>
+<p class="muted">접수: {{ report.created_at }}</p>
+
+{% if target %}
+  <h3>대상 정보</h3>
+  {% if report.target_type == 'USER' %}
+    <p>닉네임: {{ target.account_name }} ({{ target.account_status }})</p>
+  {% else %}
+    <p>상품: {{ target.product_name }} ({{ target.status }})</p>
+  {% endif %}
+{% endif %}
+
+{% if report.status == 'PENDING' %}
+<form method="post">
+  {{ form.hidden_tag() }}
+  <div class="form-row">
+    <label>{{ form.action.label.text }}</label>
+    {{ form.action() }}
+  </div>
+  <div class="form-row">
+    <label>{{ form.note.label.text }}</label>
+    {{ form.note(rows=2) }}
+  </div>
+  <button type="submit">처리</button>
+</form>
+{% endif %}
+<p><a href="{{ url_for('admin_reports') }}">목록으로</a></p>
+{% endblock %}
